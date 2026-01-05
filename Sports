@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<htl lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Спорт Таймер</title>
+  <style>
+    body { font-family: Arial; background:#111; color:white; text-align:center; padding:50px; }
+    #exercise { font-size:30px; margin-bottom:10px; }
+    #time { font-size:50px; margin:20px; }
+    button { padding:12px 20px; margin:8px; font-size:16px; border:none; border-radius:8px; cursor:pointer; }
+    .start { background:green; color:white; }
+    .pause { background:red; color:white; }
+    .reset { background:orange; color:black; }
+  </style>
+</head>
+<body>
+
+<h1>💪 Бүгінгі жаттығу</h1>
+
+<p id="exercise">Қыздырыну: Хоп хоп</p>
+<p id="time">30</p>
+<p>Бітірген рет: <span id="count">0</span></p>
+
+<button class="start" onclick="startTimer()">Бастау</button>
+<button class="pause" onclick="pauseTimer()">Тоқтату</button>
+<button class="reset" onclick="resetTimer()">Қайта бастау</button>
+<button onclick="done()">Бітірдім</button>
+
+<script>
+let exercises = [
+  {name:"Қыздырыну: Хоп хоп", time:30},
+  {name:"Аяқпен отырып тұрып жүру", time:30},
+  {name:"Отярып аякпен жүру", time:30},
+  {name:"Қабырғаға отырып, қол созу, салмақ көтеру", time:30},
+  {name:"Омылай тұру", time:25},
+  {name:"Пресидание", time:25},
+  {name:"Тіземен отжимание", time:25},
+  {name:"Отжиманияда турып, қолды иыққа тигізу", time:25},
+  {name:"ОТЖИМАНИЕ", time:25},
+  {name:"ПЛАНКА", time:90},
+  {name:"Динамические планка", time:60},
+  {name:"Entire", time:25},
+  {name:"ПРЕС ЖАРТЫЛАЙ", time:50},
+  {name:"Пресс", time:25},
+  {name:"Гантель жаттығулары", time:30} // уақытты өзің қалағанша өзгерте аласың
+];
+
+let currentExercise = 0;
+let time = exercises[currentExercise].time;
+let timer;
+let running = false;
+let count = 0;
+
+function updateDisplay() {
+  document.getElementById("exercise").innerText = exercises[currentExercise].name;
+  document.getElementById("time").innerText = time;
+  document.getElementById("count").innerText = count;
+}
+
+function startTimer() {
+  if(running) return;
+  running = true;
+  timer = setInterval(()=>{
+    if(time>0){ time--; updateDisplay(); }
+    else { clearInterval(timer); running=false; alert(exercises[currentExercise].name + " аяқталды! 🔥"); }
+  },1000);
+}
+
+function pauseTimer() { clearInterval(timer); running=false; }
+
+function resetTimer() { clearInterval(timer); time=exercises[currentExercise].time; running=false; updateDisplay(); }
+
+function done() {
+  count++;
+  updateDisplay();
+  // келесі жаттығуға автоматты өту
+  if(currentExercise < exercises.length-1) {
+    currentExercise++;
+    time = exercises[currentExercise].time;
+    running=false;
+    updateDisplay();
+  } else {
+    alert("Бүкіл жаттығулар аяқталды! 🎉");
+  }
+}
+
+// бастапқы экранды жаңарту
+updateDisplay();
+</script>
+
+</body>
+</html>
